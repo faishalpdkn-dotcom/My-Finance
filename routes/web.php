@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SavingsGoalController;
 use App\Http\Controllers\TransactionController;
@@ -59,6 +60,11 @@ Route::middleware('auth')->group(function () {
         ->names('goals')
         ->except(['show', 'create']);
     Route::post('/tabungan/{goal}/setor', [SavingsGoalController::class, 'deposit'])->name('goals.deposit');
+
+    // Profil pengguna
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
     // Kategori transaksi milik pengguna
     Route::get('/kategori', [CategoryController::class, 'index'])->name('categories.index');
